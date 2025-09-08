@@ -1,0 +1,401 @@
+/* -------------------- Container & Body -------------------- */
+body {
+    
+    min-height: 100vh;
+    color: #111; /* dark text for contrast */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to bottom right, #86a8e7, #cce7f8, #86a8e7);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* -------------------- Totals Section -------------------- */
+.totals-header {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.totals-header h2 {
+    font-weight: 800;
+    font-size: 36px;
+    color: #0e0e0e;
+}
+
+.totals {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 70%;
+    max-width: 500px;
+    background: #1e1e2f;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    margin-bottom:10px;
+    color: #f4efef;
+}
+
+
+
+.totals .income-header,
+.totals .expenses-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.totals h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    border-bottom: 2px solid #444;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 5px;
+}
+
+.totals h2 {
+    font-size: 24px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+    text-align: center;
+    width: 100%;
+    background: #2b2b3f;
+}
+
+.income-header h2 { color: #4ce04c; }
+.expenses-header h2 { color: #ff4d4d; }
+
+/* -------------------- Transaction Body -------------------- */
+.transaction-body {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    max-width: 1200px;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-height: 100%;
+}
+
+/* -------------------- Transactions Table -------------------- */
+.transactions-table {
+    flex: 1 1 65%;
+    background: #1e1e2f;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    max-height: 70vh;
+    overflow-x: auto;
+    
+}
+
+/* -------------------- Grid Layout for Headers & Rows -------------------- */
+.table-headers,
+.transactions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 50px 50px; /* 4 data cols + 2 icon cols */
+    align-items: center;
+    padding: 10px 0;
+}
+
+.table-headers h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0e0ff;
+    text-align: center;
+}
+
+/* -------------------- Transaction Rows -------------------- */
+.transactions-row {
+    background: #2b2b3f;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.transactions-row:hover {
+    background: #35354b;
+    transform: translateY(-2px);
+}
+
+.transaction-info {
+    display: contents; /* allows grid cells to directly wrap p elements */
+}
+
+.transaction-info p {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e0e0ff;
+    margin: 0;
+}
+
+/* Income / Expense Coloring */
+.transactions-row p.income { color: #4ce04c; font-weight: 700; }
+.transactions-row p.expense { color: #ff4d4d; font-weight: 700; }
+
+/* -------------------- Action Icons -------------------- */
+.delete-icon,
+.delete-icon1 {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    color: #e0e0ff;
+    justify-self: center; /* centers inside its grid cell */
+    transition: all 0.2s ease;
+}
+
+.delete-icon:hover { color: #ff4d4d; transform: scale(1.2); }
+.delete-icon1:hover { color: #4ce04c; transform: scale(1.2); }
+
+/* -------------------- Buttons -------------------- */
+.transactions-table button {
+    margin: 20px auto 0 auto;
+    display: block;
+    padding: 12px 30px;
+    border-radius: 25px;
+    background: #6c63ff;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(108,99,255,0.3);
+    transition: all 0.3s ease;
+    width: 80%;
+}
+
+.transactions-table button:hover {
+    background: #5848d8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(88,72,216,0.4);
+}
+
+/* -------------------- Scrollbar -------------------- */
+.transactions-table::-webkit-scrollbar {
+    width: 8px;
+}
+.transactions-table::-webkit-scrollbar-track {
+    background: #1e1e2f;
+    border-radius: 8px;
+}
+.transactions-table::-webkit-scrollbar-thumb {
+    background: #6c63ff;
+    border-radius: 8px;
+}
+
+/* -------------------- Responsive Adjustments -------------------- */
+@media (max-width: 1200px) {
+    .transaction-body {
+        flex-direction: column;
+        gap: 20px;
+        width: 95%;
+    }
+    .transactions-table {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    .transaction-info p { font-size: 14px; }
+    .table-headers h2 { font-size: 14px; }
+    .transactions-table button { font-size: 14px; padding: 10px 20px; }
+
+    .totals h1 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    border-bottom: 2px solid #444;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 5px;
+}
+
+.totals h2 {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+    text-align: center;
+    width: 100%;
+    background: #2b2b3f;
+}
+
+.totals-header h2 {
+    font-weight: 800;
+    font-size: 28px;
+    color: #e0e0ff;
+}
+}
+
+
+
+
+
+
+
+
+
+/* Filters container */
+.filters {
+  flex: 1 1 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #1e1e2f;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  max-height: 70vh;
+  min-width: 200px;
+  overflow-y: auto;
+}
+
+/* Headings */
+.filters h2 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #e0e0ff;
+}
+
+.filters h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e0e0ff;
+}
+
+/* Labels */
+.filters label {
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e0e0ff;
+}
+
+/* Select and input styling */
+.filters select,
+.filters input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background-color: #2b2b3f;
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.filters select:focus,
+.filters input[type="number"]:focus {
+  outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 5px #6c63ff;
+}
+
+/* Category options */
+.category-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.category-options label {
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-options input[type="radio"] {
+  accent-color: #6c63ff;
+}
+
+/* Reset button */
+.filters button {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  background-color: #6c63ff;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filters button:hover {
+  background-color: #5848d8;
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.5);
+}
+
+/* Placeholder styling */
+.filters input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+@media (max-width: 1366px) {
+  .filters {
+    padding: 20px;
+    font-size: 13px;
+  }
+  .filters h2 { font-size: 22px; }
+  .filters h3 { font-size: 15px; }
+  .filters label { font-size: 15px; }
+  .filters select,
+  .filters input[type="number"],
+  .filters button { font-size: 13px; padding: 8px 10px; }
+}
+
+@media (max-width: 1200px) {
+  .filters {
+    padding: 18px;
+    font-size: 12px;
+  }
+  .filters h2 { font-size: 20px; }
+  .filters h3 { font-size: 14px; }
+  .filters label { font-size: 14px; }
+  .filters select,
+  .filters input[type="number"],
+  .filters button { font-size: 12px; padding: 6px 8px; }
+}
+
+@media (max-width: 1024px) {
+  .filters {
+    flex: 1 1 100%;
+    max-height: none; /* allow full height */
+    padding: 16px;
+    font-size: 12px;
+  }
+  .filters h2 { font-size: 18px; }
+  .filters h3 { font-size: 14px; }
+  .filters label { font-size: 13px; }
+  .filters select,
+  .filters input[type="number"],
+  .filters button { font-size: 12px; padding: 6px 8px; }
+}
+
+@media (max-width: 900px) {
+  .filters {
+    width: 100%;
+    padding: 15px;
+    font-size: 12px;
+  }
+  .filters h2 { font-size: 18px; }
+  .filters h3 { font-size: 13px; }
+  .filters label { font-size: 13px; }
+  .filters select,
+  .filters input[type="number"],
+  .filters button { font-size: 11px; padding: 5px 6px; }
+}

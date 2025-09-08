@@ -1,0 +1,26 @@
+<body>
+    <div class="card">
+        <form class="form" (ngSubmit)="createBudget()">
+            <label for="month">Month:</label>
+            <select [(ngModel)]="newBudget.month" name="month">
+                <option [ngValue]=0 disabled selected>Choose month</option>
+                <option *ngFor="let m of months" [ngValue]="m.value">{{m.name}}</option>
+            </select>
+
+            <label for="year">Year:</label>
+            <select [(ngModel)]="newBudget.year" name="year">
+                <option [ngValue]=0 disabled selected>Choose year</option>
+                <option *ngFor="let y of years" [ngValue]="y">{{y}}</option>
+            </select>
+
+            <label for="name">Amount</label>
+            <input type="number" [(ngModel)]="newBudget.amount" name="amount" [placeholder]="newBudget.amount? '' : '$ Amount'"/>
+
+            <label *ngFor="let cat of categories">
+                <input type="radio" name="category" [(ngModel)]="newBudget.categoryId" [value]="cat.id">
+                {{cat.name}}
+            </label>
+            <button type="submit">Add Budget</button>
+        </form>
+    </div>
+</body>

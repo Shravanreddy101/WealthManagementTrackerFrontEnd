@@ -1,0 +1,100 @@
+/* Card container */
+.card {
+  background: #1e1e2f;
+  color: #fff;
+  width: 500px;
+  max-width: 90%;
+  
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form layout */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Labels */
+.form label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+  color: #e0e0ff;
+}
+
+/* Select & input styling */
+.form select,
+.form input[type="number"] {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background-color: #2b2b3f;
+  color: #fff;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.form select:focus,
+.form input[type="number"]:focus {
+  outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 5px #6c63ff;
+}
+
+/* Radio buttons */
+.form label input[type="radio"] {
+  margin-right: 10px;
+  accent-color: #6c63ff;
+}
+
+/* Submit button */
+.form button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #6c63ff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form button:hover {
+  background: #5848d8;
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.5);
+}
+
+/* Placeholder styling */
+input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* Responsive tweak */
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+  }
+  .form select,
+  .form input[type="number"],
+  .form button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom right, #86a8e7, #cce7f8, #86a8e7);
+}
+
+
+

@@ -1,0 +1,73 @@
+<body>
+    <header class="dashboard-header">
+        <h1>Month:</h1>
+        <select [(ngModel)]="selectedMonth" (change)="getMonthlyTransactions()">
+            <option value="null">Choose a month</option>
+            <option *ngFor="let m of months" [ngValue]="m.value">{{m.name}}</option>
+        </select>
+
+        <section class="summary-section">
+        <div class="card income-card">
+            <h2>Monthly Income</h2>
+            <p>${{income}}</p>
+        </div>
+        <div class="card expenses-card">
+            <h2>Monthly Expenses</h2>
+            <p>${{expenses}}</p>
+        </div>
+        <div [ngClass]="netIncome < 0 ? 'card negIncome' : 'card posIncome'">
+            <h2>Net Income</h2>
+            <p>${{netIncome}}</p>
+        </div>
+        </section>
+        <div class="category-card" *ngIf="selectedMonth != null">
+            <h2 class="category-heading">Expenses by category</h2>
+            <div class="category-table">
+                <div class="category-header">
+                    <span>Category</span>
+                    <span>Amount</span>
+                </div>
+                <div class="category-row" *ngFor="let t of totals">
+                    <span>{{ t.category }}</span>
+                    <span class="amount">${{ t.total }}</span>
+                </div>
+            </div>
+        </div>
+
+        
+        
+    </header>
+    
+    <div class="category-card" *ngIf="selectedMonth != null"> 
+        <h2 class="category-heading">Budgets for {{monthName}}</h2> 
+
+        <div class="svg-row">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="green" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="svg" (click)="setBudget()">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span>Add budget</span>
+        </div>
+        <div class="category-table"> <div class="category-header"> 
+            <span>Category</span> 
+            <span>Budget</span> 
+        </div> 
+        <div class="category-row" *ngFor="let b of filteredBudgets"> 
+            <span>{{ b.categoryName }}</span> 
+            <div class="bar-container"> 
+                <div class="bar-fill" [style.--fill-width.%]="getTotalSpent(b)" [style.background]="getBarColor(b)"> 
+                    <span [style.background]="getBarColor(b)" class="bar-label">{{ getTotalSpent(b) }}%</span> 
+                </div> 
+            </div> 
+            <span class="amount">${{ b.amount }}</span> 
+        </div> 
+    </div> 
+</div>
+
+    <main class="dashboard-main">
+
+    </main>
+
+    
+
+</body>
+

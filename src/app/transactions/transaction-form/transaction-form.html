@@ -1,0 +1,41 @@
+
+
+<body>
+    <div class="form-bg">
+        <h2 class="login-header">Create Transaction</h2>
+        <form class="form-container" (ngSubmit)="onSubmit()">
+            <div class="date">
+                <label for="amount">$ Enter Amount :</label>
+                <input type="number" [(ngModel)]="amount" name="amount" [placeholder]="amount? '' : '$ --'"/>
+            </div>
+                <div class="date">
+                    <label for="type">Transaction Type :</label>
+                    <select id="type" [(ngModel)]="type" name="type" required>
+                        <option value="" disabled selected>-Choose Option-</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                </div>
+            <div class="date">
+                <label for="description">Description :</label>
+                <input type="text" [(ngModel)]="description" name="description" [placeholder]="description? '' : '--'"/>
+            </div>
+            <div class="date">
+                <label for="date">Date :</label>
+                <input type="date" id="date" [(ngModel)]="date" name="date" required/>
+            </div>
+            <div class="date">
+                <label for="newCategoryName">Enter new category :</label>
+                <input type="text" [(ngModel)]="newCategoryName" name="categoryName" (ngModelChange)="onCategoryNameChange()" [placeholder]="newCategoryName? '' : '--'"/>
+            </div>
+            <div class="category-options">
+                <label *ngFor="let cat of categories">
+                    <input (click)="toggleButton(cat.id)"  type="radio" [(ngModel)]="categoryId" name="category" (ngModelChange)="onCategoryRadioChange()"  [value]="cat.id"/>
+                    {{cat.name}}
+                </label>
+            </div>
+            <button type="submit">{{ id ? 'Update Transaction' : 'Add Transaction'}}</button>
+        </form>
+        
+    </div>
+</body>

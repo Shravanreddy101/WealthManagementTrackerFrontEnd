@@ -1,0 +1,124 @@
+.form-container {
+    display: flex;
+    flex-direction: column;
+    width: 450px;
+    margin: auto;
+    text-align: right;
+    border-radius: 20px;
+    padding:30px;
+    gap:20px;
+}
+
+.form-container input{
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    border-radius: 10px;
+    border:2px solid black;
+    padding:15px;
+    margin:10px 20px;
+    font-weight: 700;
+    background: black;
+    border: solid .4px white;
+
+}
+
+.form-container input::placeholder {
+    color: white; 
+    opacity: 1;    
+}
+
+.form-container button{
+    margin:10px 20px;
+    padding:10px;
+    border-radius: 20px;
+    margin-top:10px;
+    color:rgb(0, 0, 0);
+    background: rgb(247, 246, 246);
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 0 5px white, 0 0 20px rgb(255, 255, 255);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    border:none;
+}
+
+.form-container button:hover{
+    background: white;
+    color:rgb(120, 164, 246);
+    transform: translateY(-5px)
+}
+
+.form-bg{
+    background: rgb(16, 20, 28);
+    margin: auto;
+    width:500px;
+    border-radius: 20px;
+    padding:30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px white, 0 0 20px rgb(255, 255, 255);
+}
+
+.form-bg p{
+    color:white;
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    font-weight: 100;
+    
+}
+
+.form-bg span{
+    margin-left:10px;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    font-weight: 800;
+}
+
+.form-bg span:hover{
+    color:cornflowerblue;
+}
+
+.form-bg a {
+    display: inline-block; 
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.form-bg a:hover {
+    transform: scale(1.2);
+    color: cornflowerblue;
+}
+
+
+.login-header{
+    text-align: center;
+    font-size: 50px;
+    font-weight: 800;
+    color:white;
+}
+
+body{
+    height:100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.949);
+}
+
+.input-user{
+    display: flex;
+    position: relative;
+}
+
+.input-user input{
+    width:100%;
+}
+
+.input-user svg{
+    position: absolute;
+    width:30px;
+    height:30px;
+    color:white;
+    top:93%;
+    right:30px;
+    transform: translateY(-50px);
+}

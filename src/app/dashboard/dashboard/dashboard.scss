@@ -1,0 +1,271 @@
+/* Reset and global styles */
+body {
+  display: flex;
+  flex-direction: column;
+  padding:20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom right, #86a8e7, #cce7f8, #86a8e7);
+  color: #333;
+  
+}
+
+.dashboard-header {
+  background: #0f0f0fee;
+  color: #fff;
+  padding: 40px;
+  text-align: center;
+  max-width:1200px;
+  margin:20px auto;
+  border-radius:10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap:10px;
+  
+}
+
+
+
+.dashboard-header select{
+    padding:10px 15px;
+    font-size:20px;
+    border-radius: 10px;
+    font-weight:600;
+    background:black;
+    color:white;
+    text-align: center;
+    width:250px;
+    margin-bottom:10px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight:800;
+}
+
+/* Main dashboard layout */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px 5%;
+}
+
+/* Sections styling */
+.summary-section,
+.savings-section,
+.debt-section,
+.whatif-section {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Card styling */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  flex: 1 1 30%;
+  min-width: 260px;
+  text-align: center;
+  margin-bottom:10px;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight:700;
+}
+
+.card p {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Specific card colors (optional) */
+.income-card { background-color: #96f894; }
+.expenses-card { background-color: #f4cdcd; }
+.savings-rate-card { background-color: #d9edf7; }
+
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .summary-section,
+  .savings-section,
+  .debt-section,
+  .whatif-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .card {
+    flex: 1 1 45%;
+    min-width: 200px;
+  }
+  .dashboard-header h1 { font-size: 1.8rem; }
+}
+
+
+
+.negIncome{
+    background: #f4cdcd;
+}
+
+
+.posIncome{
+    background:  #96f894;
+}
+
+
+.category-card {
+  width: 100%;
+  max-width: 900px;
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  font-family: 'Segoe UI', sans-serif;
+  border:1px solid white;
+  margin:20px auto;
+  
+}
+
+.category-heading {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #f1f1f1;
+}
+
+.category-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.svg{
+  width:30px;
+  color:rgb(255, 255, 255);
+}
+
+.svg-row{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:5px;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.svg-row span{
+  text-align: center;
+  font-size:18px;
+  font-weight:600;
+}
+
+.svg-row:hover{
+  transform: translateY(-2px);
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  transition: background 0.2s ease-in-out;
+}
+
+.category-row:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.category-row span {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.amount {
+  text-align: right;
+  font-weight: 600;
+  color: #4cafef;
+}
+
+
+.bar-container { 
+  display: inline-block; 
+  width: 80%;
+  height: 12px; 
+  background-color: #e0e0e0; 
+  border-radius: 6px; 
+  margin:auto; 
+  position: relative; 
+} 
+
+
+.bar-fill { 
+  height: 100%; 
+  width:0; 
+  background-color: #4caf50; 
+  border-radius: 6px 0 0 6px; 
+  position: relative; 
+  animation: fillBar 1s ease-in-out forwards; 
+} 
+
+
+.bar-label { 
+  position: absolute; 
+  right: 0; 
+  top:50%; 
+  transform: translate(50%, -50%); 
+  background-color: #4caf50; 
+  color: white; 
+  padding: 2px 5px; 
+  border-radius: 4px; 
+  font-size: 12px; 
+  white-space: nowrap; 
+  font-weight: 500; 
+  animation: tooltipGrow 0.8s ease-out forwards; 
+  transform-origin: center; }
+
+
+@keyframes tooltipGrow {
+  from {
+    transform: translate(50%, -50%) scale(0); /* start tiny */
+    opacity: 0; /* optional: fade in */
+  }
+  to {
+    transform: translate(50%, -50%) scale(1); /* final size */
+    opacity: 1;
+  }
+}
+
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: var(--fill-width); }
+}
